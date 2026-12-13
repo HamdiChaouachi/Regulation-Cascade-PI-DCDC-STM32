@@ -59,3 +59,7 @@ Discrétisation par méthode d'Euler arrière ($T_e = 200\ \mu\text{s}$) avec ge
 | Suivi de consigne triangulaire | Suivi de consigne trapézoïdale / rampe |
 | :---: | :---: |
 | ![Suivi triangulaire](04_Resultats_Oscilloscope/suivi_consigne_triangulaire.jpeg) | ![Suivi trapézoïdal](04_Resultats_Oscilloscope/reponse_trapezoidale_rampe.jpeg) |
+### Validation de l'arrêt d'urgence logiciel (`BP` sur `PB4`)
+Lors du relâchement du bouton poussoir (`CH2`, trace bleue), la routine d'interruption `TIM1` ($T_e = 200\ \mu\text{s}$, visible par les impulsions espacées de $4 \times 50\ \mu\text{s}$) détecte instantanément le changement d'état, remet à zéro les intégrateurs des deux régulateurs PI (`Sik = 0`) et force la sortie à $0\ \text{V}$ (`CH1`, trace jaune) en moins d'une période de découpage :
+
+![Arrêt sécurisé au relâchement du bouton poussoir](04_Resultats_Oscilloscope/arret_securise_bouton_poussoir.jpeg)
