@@ -34,8 +34,8 @@ Le microcontrôleur **STM32L432KC** fonctionne à **80 MHz** avec une fréquence
 | :--- | :---: | :---: | :--- |
 | **Sortie MLI (`TIM1_CH1`)** | `PA8` | `D9` | Connecteur `J3` (`µCPWM` $\rightarrow$ Driver HCPL-3120) |
 | **Bouton Poussoir (`BP`)** | `PB4` | `D12` | Validation de la régulation (`0` = actif, `1` = arrêt sécurisé) |
-| **Mesure Temps Exécution (`Tex`)** | `PB3` | `D13` | Sonde oscilloscope (impulsion haute pendant l'interruption `TIM1`) |
-| **Mesures Analogiques (`ADC1`)** | `PAx` | `Ax` | Connecteur `J6` (`Vµc_V` et `Vµc_i`) |
+| **Mesure Temps Exécution (`Tex`)** | `PB5` / `PB3` | `D11` / `D13` | Sonde oscilloscope (impulsion haute pendant l'interruption `TIM1`) |
+| **Mesures Analogiques (`ADC1`)** | `PA0` / `PA1` | `A0` / `A1` | Connecteur `J6` (`Vµc_V` et `Vµc_i`) |
 | **Sorties Analogiques (`DAC1`)** | `PA4` / `PA5` | `A3` / `A4` | Visualisation temps réel de $V_{DC}$ et $V_{DC,\text{ref}}$ ($0\text{–}47\ \text{V}$) |
 
 ---
@@ -53,12 +53,13 @@ Discrétisation par méthode d'Euler arrière ($T_e = 200\ \mu\text{s}$) avec ge
 
 ## 4. Résultats Expérimentaux à l'Oscilloscope
 
-* **Validation temps réel (`D13`) :** L'impulsion générée au début et à la fin de `TIM1_UP_TIM16_IRQHandler` confirme que le temps d'exécution complet $t_{\text{exec}}$ reste largement inférieur à la période $T_e = 200\ \mu\text{s}$.
+* **Validation temps réel (`D11` / `D13`) :** L'impulsion générée au début et à la fin de `TIM1_UP_TIM16_IRQHandler` confirme que le temps d'exécution complet $t_{\text{exec}}$ reste largement inférieur à la période $T_e = 200\ \mu\text{s}$.
 * **Suivi de consigne dynamique :** Les relevés sur les sorties DAC démontrent le suivi précis de $V_{DC}$ vis-à-vis de différents profils générés en interne (signal triangulaire et signal trapézoïdal) :
 
 | Suivi de consigne triangulaire | Suivi de consigne trapézoïdale / rampe |
 | :---: | :---: |
 | ![Suivi triangulaire](04_Resultats_Oscilloscope/suivi_consigne_triangulaire.jpeg) | ![Suivi trapézoïdal](04_Resultats_Oscilloscope/reponse_trapezoidale_rampe.jpeg) |
+
 ### Validation de l'arrêt d'urgence logiciel (`BP` sur `PB4`)
 Lors du relâchement du bouton poussoir (`CH2`, trace bleue), la routine d'interruption `TIM1` ($T_e = 200\ \mu\text{s}$, visible par les impulsions espacées de $4 \times 50\ \mu\text{s}$) détecte instantanément le changement d'état, remet à zéro les intégrateurs des deux régulateurs PI (`Sik = 0`) et force la sortie à $0\ \text{V}$ (`CH1`, trace jaune) en moins d'une période de découpage :
 
