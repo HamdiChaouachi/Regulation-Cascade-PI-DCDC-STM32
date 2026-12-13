@@ -58,4 +58,4 @@ Discrétisation par méthode d'Euler arrière ($T_e = 200\ \mu\text{s}$) avec ge
 
 | Suivi de consigne triangulaire | Suivi de consigne trapézoïdale / rampe |
 | :---: | :---: |
-| ![Suivi triangulaire](04_Resultats_Oscilloscope/suivi_consigne_triangulaire.jpg) | ![Suivi trapézoïdal](04_Resultats_Oscilloscope/reponse_trapezoidale_rampe.jpg) |
+| ![Suivi triangulaire](04_Resultats_Oscilloscope/suivi_consigne_triangulaire.jpeg) | ![Suivi trapézoïdal](04_Resultats_Oscilloscope/reponse_trapezoidale_rampe.jpeg) |
